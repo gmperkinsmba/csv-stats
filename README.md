@@ -17,7 +17,7 @@ python3.12 -m venv .desktop-venv
 
 Open `~/Applications/CSV Stats.app` from Finder. Close the window or press Command-Q to stop the app and its local listener. To uninstall, move that app to Trash. The installer preserves a previous owned copy beside the replacement and refuses to replace an unrelated app.
 
-PyInstaller applies an ad-hoc signature. The app has no Apple Developer ID signature and is not notarized. macOS may ask you to approve opening it.
+PyInstaller applies an ad-hoc signature by default. The app has no Apple Developer ID signature and is not notarized. macOS may ask you to approve opening it.
 
 The local database is stored at `~/.local/share/outcome-metrics/` with owner-only permissions. Imported event data remains on this device. The app has no external integrations, accounts, or API keys.
 
@@ -48,3 +48,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 `build_desktop.py` writes readable notices for the Python runtime and installed build dependencies into the app. It uses the pinned dependency lock and verified fallback license texts under `third_party_licenses/`.
+
+## Keep macOS permissions across local builds
+
+To reuse a signing identity, save its 40-character certificate SHA-1 fingerprint in `~/.config/macos-app-signing/io.github.gmperkinsmba.outcome-metrics`. Use a code-signing identity in your Mac keychain. Keep the private key in Keychain. Run the usual build command. The first change of identity can require new privacy approvals. If the configured signature fails verification, the build stops.
